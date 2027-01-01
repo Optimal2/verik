@@ -244,6 +244,14 @@ internal sealed class TutorialRunner : IAsyncDisposable
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
         startInfo.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
         startInfo.Environment["DOTNET_NOLOGO"] = "1";
+        // A tutorial block's output is captured through a pipe. MSBuild worker nodes, the compiler server and
+        // the Razor build server outlive the command that started them and inherit that pipe, so the block
+        // never reaches end-of-output on a machine where no such process was already running (a fresh CI
+        // runner). Keep every build helper inside the lifetime of the command that started it.
+        startInfo.Environment["MSBUILDDISABLENODEREUSE"] = "1";
+        startInfo.Environment["DOTNET_CLI_USE_MSBUILD_SERVER"] = "0";
+        startInfo.Environment["UseSharedCompilation"] = "false";
+        startInfo.Environment["UseRazorBuildServer"] = "false";
         return startInfo;
     }
 
