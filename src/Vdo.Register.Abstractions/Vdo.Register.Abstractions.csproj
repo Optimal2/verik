@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Register.Abstractions</RootNamespace>
+    <AssemblyName>Vdo.Register.Abstractions</AssemblyName>
+    <Description>Shared register contract, request hashing and signing boundaries.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,94 @@
+{
+  "format": "vdo-trust-archive-v2",
+  "version": 14,
+  "keys": [
+    {
+      "key_id": "vdo-key:RKD5_J2vK1CsaUxunG3j6SFabUpQKIhtBC-5t-hgPq4",
+      "suite": "ed25519",
+      "public_key": "JHg1qfY8VakOYRgjqZHo6JQoAx7TdonOgy4e3f3NZ6s",
+      "role": "issuer",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2023-01-01T00:00:00.000Z",
+      "valid_to": "2025-01-01T00:00:00.000Z",
+      "successor": "vdo-key:7udN1cRDee083M08ZvOiQwMUfewKPswaIbztewt-fWo",
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:7udN1cRDee083M08ZvOiQwMUfewKPswaIbztewt-fWo",
+      "suite": "ed25519",
+      "public_key": "ZSKBu_d02j6GZaHmXlG6NXWRuCWY7YAODra6oVUT0yI",
+      "role": "issuer",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2025-01-01T00:00:00.000Z",
+      "valid_to": "2027-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:7lym8lbJZuLvSEkNeZi992-JxCIOLbAjqpbBNuKnFHY",
+      "suite": "ed25519",
+      "public_key": "izs-qfNRfYHGxxOfEFo1UWgWq_C3EbBw4zrLdq5Jdjs",
+      "role": "owner",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2024-01-01T00:00:00.000Z",
+      "valid_to": "2026-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:ChnVEmuPTyOxPql2QHSi2dFkH5cVFm0-_aGm_zuQmXw",
+      "suite": "ed25519",
+      "public_key": "XnPMHZ-P-NC_fx-6kEpban-r4UGeQJ5T9OrB4mmrxUk",
+      "role": "owner",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2024-06-01T00:00:00.000Z",
+      "valid_to": "2027-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:OHW-8KSYGwC0NTjTRxtxelXEvpCAs_WjLDhMwoOkVk4",
+      "suite": "ed25519",
+      "public_key": "oZEL75QDt0HvQAMAgBkbOd05hmF-a4_lyfXHbFX45rg",
+      "role": "register",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2023-01-01T00:00:00.000Z",
+      "valid_to": "2025-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:fV_daoy5R3Gx6ONcdANWQair4N48mK4aVMWjyaW3l3c",
+      "suite": "ed25519",
+      "public_key": "9P8TeRFJiaMJ4naTmaBA-y6J5dKud-hjHTaax_RIhLQ",
+      "role": "register",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2024-06-01T00:00:00.000Z",
+      "valid_to": "2027-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:aH4gbnzOBuHlr7-AWFo3z91EYW5ug1tvU2eRfj61zsA",
+      "suite": "ed25519",
+      "public_key": "U-rcWgqx8H7wVA-UsS8QWd-BkGao2p0tcvlK8yg7NQ8",
+      "role": "exporter",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2023-01-01T00:00:00.000Z",
+      "valid_to": "2026-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    },
+    {
+      "key_id": "vdo-key:CJ4q0I2gYZHl7HVv8WS6BBYwSddnxEBACvvv3cW3rY8",
+      "suite": "ed25519",
+      "public_key": "weAu9iabfxmDE5KVaCZA9sn6HirdNqXgcRjbHknYhHQ",
+      "role": "exporter",
+      "network": "synthetic-p14-memory",
+      "valid_from": "2025-01-01T00:00:00.000Z",
+      "valid_to": "2027-01-01T00:00:00.000Z",
+      "successor": null,
+      "compromised_from": null
+    }
+  ]
+}

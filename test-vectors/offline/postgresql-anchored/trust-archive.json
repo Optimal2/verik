@@ -1,0 +1,76 @@
+{
+  "format": "vdo-trust-archive-v1",
+  "version": 1,
+  "keys": [
+    {
+      "key_id": "vdo-key:d4riRhwZaS2cgfNaneKIotXvRBnSw3WYrt7rQnQfTbw",
+      "suite": "ed25519",
+      "public_key": "DkgpDshzucFCQnqFvyiMHp4Coou_tXMPW7ou0l_9G6o",
+      "role": "issuer",
+      "network": "12121212-1212-4121-8121-121212121212",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:2uZrpTmGRlIVJLzHMx4gEXMYXO_GyA3_VLYGd0XYY1g",
+      "suite": "ed25519",
+      "public_key": "brY14xnQPgAJSAFwm8idWE2DlZP-eO3XzJho1rUE5r8",
+      "role": "owner",
+      "network": "12121212-1212-4121-8121-121212121212",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:ii9qKDGrCC5braf9jY8lmSK9UrsHIi5XmanSBkrbLMk",
+      "suite": "ed25519",
+      "public_key": "SAf4Bl9jM8g4Gi3vQa8dZv-7aTcINe2DxvnJyTxO-dg",
+      "role": "owner",
+      "network": "12121212-1212-4121-8121-121212121212",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:RaRnKoDjme75BVHG3neOZRMnlLo2Pz_3tRYhFCkY0f0",
+      "suite": "ed25519",
+      "public_key": "2EUmJZc9W1po4wKqcAXKBhBCdzcRn9AYqFnbC95b8G8",
+      "role": "owner",
+      "network": "12121212-1212-4121-8121-121212121212",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:cBx_rk8D5p7V4WVRKJGuKcqRCI5MnXX8yR1DCBeQa0Q",
+      "suite": "ed25519",
+      "public_key": "adI1x977iI0C0SahzpzMKV1ZoFJ-KLFhSBe7ifoCWOk",
+      "role": "register",
+      "network": "12121212-1212-4121-8121-121212121212",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:FUl3s65O7T84MRKaak549yZElizc_ko5lb3xSuP4d_s",
+      "suite": "ed25519",
+      "public_key": "6acKALF2rZ4lxoQ-oWjWorDB8NIinT0nFCSmKThBdCQ",
+      "role": "exporter",
+      "network": "12121212-1212-4121-8121-121212121212",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:Lun9aVa8CeT9M4xF4YE7qGA3lKeu7ZQIuYUbGqBlYfI",
+      "suite": "ed25519",
+      "public_key": "jPkARrMzh87z29SEIB7z_wmlbn3Jv37zAzf0IccwIgI",
+      "role": "register",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    }
+  ]
+}

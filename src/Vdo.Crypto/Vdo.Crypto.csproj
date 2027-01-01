@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Crypto</RootNamespace>
+    <AssemblyName>Vdo.Crypto</AssemblyName>
+    <Description>Domain-separated Ed25519 and P-256 signatures and versioned trust archives.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+    <InternalsVisibleTo Include="Vdo.Crypto.Tests" />
+  </ItemGroup>
+</Project>

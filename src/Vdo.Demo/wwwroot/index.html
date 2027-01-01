@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Synthetic demonstration — verifiable digital objects</title>
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#demo-steps" data-i18n="skip.link">Skip to the demonstration steps</a>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow" data-i18n="header.eyebrow">P10 · real local service and offline verifier</p>
+      <h1 data-i18n="header.title">Verifiable digital objects</h1>
+      <p class="lead" data-i18n="header.lead">Follow a synthetic certificate from issuance and transfer to export, independent verification, tampering and competition.</p>
+    </div>
+    <div class="header-tools">
+      <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="language.label">
+        <button type="button" class="language-button" data-language="en" lang="en" aria-pressed="true" aria-label="Use English" data-i18n-aria-label="language.enLabel">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="language-button" data-language="sv" lang="sv" aria-pressed="false" aria-label="Use Swedish" data-i18n-aria-label="language.svLabel">SV</button>
+      </div>
+      <p class="prototype-label" data-i18n="header.synthetic">Synthetic identities only</p>
+    </div>
+  </header>
+
+  <main id="demo-app">
+    <section class="notice" aria-labelledby="synthetic-heading">
+      <h2 id="synthetic-heading" data-i18n="notice.title">Local demonstration — not production</h2>
+      <p><strong data-i18n="notice.identities">Utfärdare Demo AB, Alice, Bob and Carol are explicitly synthetic.</strong> <span data-i18n="notice.body">Their P-256 keys are generated at startup in a temporary directory. The demo host signs business events and calls the real v1 API; the browser never sees private key material.</span></p>
+      <p data-i18n="notice.offline">No main net, public test chain, exchange, explorer or staking service is used. Offline verification uses the real P06 verifier. It also shows a rejection when the active receipt profile is not yet supported.</p>
+      <button id="reset-button" type="button" class="secondary" data-i18n="reset.button">Reset the demo</button>
+      <p class="small" data-i18n="reset.help">Resetting starts a new synthetic session with new keys and objects. With PostgreSQL, new objects are created; no database information is deleted.</p>
+    </section>
+
+    <div id="global-status" role="status" aria-live="polite"></div>
+    <div id="language-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+    <section class="adapter-section" aria-labelledby="adapter-heading">
+      <div>
+        <h2 id="adapter-heading" data-i18n="adapter.heading">Choose the register adapter</h2>
+        <p data-i18n="adapter.help">Changing the adapter resets the session and restarts the real embedded service. No browser mock is used.</p>
+      </div>
+      <div class="adapter-picker">
+        <label for="adapter-select" data-i18n="adapter.label">Register adapter</label>
+        <select id="adapter-select">
+          <option value="memory" data-i18n="adapter.memory">Memory</option>
+          <option value="scootercoin" data-i18n="adapter.scootercoin">ScooterCoin (simulator)</option>
+          <option value="fabric" data-i18n="adapter.fabric">Fabric (simulator)</option>
+          <option id="postgresql-option" value="postgresql" data-i18n="adapter.postgresql" disabled>PostgreSQL</option>
+        </select>
+        <p id="postgresql-disabled-reason" class="small" data-i18n="adapter.postgresql.disabled">Unavailable: configure a local connection string explicitly on the demo host.</p>
+      </div>
+    </section>
+
+    <section class="status-rail" aria-labelledby="register-heading">
+      <div>
+        <h2 id="register-heading" data-i18n="register.heading">Active register</h2>
+        <dl id="register-status" class="status-grid"></dl>
+      </div>
+      <div>
+        <p id="service-state" class="service-running" role="status" data-i18n="service.starting">Starting the real service…</p>
+        <p class="small" data-i18n="register.source">The register details come from GET /v1/register. An adapter choice is never changed silently.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="current-heading">
+      <h2 id="current-heading" data-i18n="current.heading">Current object</h2>
+      <div id="object-summary" class="object-summary" aria-live="polite"></div>
+    </section>
+
+    <div id="demo-steps" class="steps">
+      <section class="step-card" aria-labelledby="step-1-heading">
+        <p class="step-number" data-i18n="step1.number">Step 1 · Issue</p>
+        <h2 id="step-1-heading" data-i18n="step1.title">Issue to Alice</h2>
+        <p data-i18n="step1.explanation">Utfärdare Demo AB signs a vdo-object-v1 with course: DEMO-1 and issue event zero. The register checks the signature, hashes and register binding.</p>
+        <button id="issue-button" type="button" data-i18n="issue.button">Issue synthetic certificate</button>
+        <div id="issue-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-1"></pre></details>
+      </section>
+
+      <section class="step-card" aria-labelledby="step-2-heading">
+        <p class="step-number" data-i18n="step2.number">Step 2 · Transfer</p>
+        <h2 id="step-2-heading" data-i18n="step2.title">Alice → Bob</h2>
+        <p data-i18n="step2.explanation">Alice signs from the current head. The demo then tries to let the previous holder transfer again; the real register must refuse.</p>
+        <button id="transfer-button" type="button" disabled data-i18n="transfer.button">Transfer to Bob</button>
+        <div id="transfer-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-2"></pre></details>
+      </section>
+
+      <section class="step-card" aria-labelledby="step-3-heading">
+        <p class="step-number" data-i18n="step3.number">Step 3 · Export and verify offline</p>
+        <h2 id="step-3-heading" data-i18n="step3.title">The proof works without the service</h2>
+        <p data-i18n="step3.explanation">Export a signed vdo-proof-v1 and run P06. Then stop the real service and verify the same original again.</p>
+        <div class="button-row">
+          <button id="export-button" type="button" disabled data-i18n="export.button">Export and verify</button>
+          <a id="download-link" class="download-link" hidden data-i18n="download.original">Download original proof</a>
+        </div>
+        <div id="export-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <button id="offline-button" type="button" disabled data-i18n="offline.button">Stop the service and verify again</button>
+        <div id="offline-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <p class="warning" data-i18n="warning.offline">A successful result applies at export time. The offline verifier does not check the current register state.</p>
+        <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-3"></pre></details>
+      </section>
+
+      <section class="step-card" aria-labelledby="step-4-heading">
+        <p class="step-number" data-i18n="step4.number">Step 4 · Tamper</p>
+        <h2 id="step-4-heading" data-i18n="step4.title">Change one byte in a copy</h2>
+        <p data-i18n="step4.explanation">The demo host changes DEMO-1 to DEMO-2 in a separate copy. P06 determines the outcome. The original file is never rewritten.</p>
+        <div class="button-row">
+          <button id="tamper-button" type="button" disabled data-i18n="tamper.button">Verify tampered copy</button>
+          <a id="tampered-download-link" class="download-link" hidden data-i18n="download.tampered">Download tampered copy</a>
+          <button id="original-verify-button" type="button" class="secondary" disabled data-i18n="original.button">Verify untouched original</button>
+        </div>
+        <div id="tamper-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <div id="original-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-4"></pre></details>
+      </section>
+
+      <section class="step-card" aria-labelledby="step-5-heading">
+        <p class="step-number" data-i18n="step5.number">Step 5 · Competition</p>
+        <h2 id="step-5-heading" data-i18n="step5.title">Two transfers, one head</h2>
+        <p data-i18n="step5.explanation">Bob signs two different transfers from the same head: to Alice and Carol respectively. They are sent simultaneously to the real service. If the service was stopped in step 3, a new session is created first and steps 1–2 are repeated through real API calls.</p>
+        <button id="race-button" type="button" disabled data-i18n="race.button">Start the competition test</button>
+        <div id="race-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-5"></pre></details>
+      </section>
+
+      <section class="step-card" aria-labelledby="revoke-heading">
+        <p class="step-number" data-i18n="revoke.number">Supplement · Revoke</p>
+        <h2 id="revoke-heading" data-i18n="revoke.title">Terminal revocation</h2>
+        <p data-i18n="revoke.explanation">The issuer signs revoke. The demo tries a later transfer, exports the revoked history and runs P06 without presenting it as approved for continued use.</p>
+        <button id="revoke-button" type="button" class="secondary" disabled data-i18n="revoke.button">Revoke the object</button>
+        <div id="revoke-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-revoke"></pre></details>
+      </section>
+    </div>
+
+    <section id="sql-anchoring" class="ledger-section sql-anchor-flow" aria-labelledby="sql-heading">
+      <p class="eyebrow" data-i18n="sql.eyebrow">Guided flow · SQL events to chain anchor</p>
+      <h2 id="sql-heading" data-i18n="sql.heading">Follow a SQL event batch into a simulated chain</h2>
+      <p data-i18n="sql.intro">Create a signed object, append a transfer, anchor both event hashes, then export and verify the resulting proof. Each result states the limit of what it shows.</p>
+      <p class="warning" data-i18n="sql.offline">This flow is fully offline: the SQL event store is an in-memory PostgreSQL simulation, and this is a simulated chain, not a real network. No PostgreSQL server or node is installed, started or contacted.</p>
+      <div class="sql-anchor-grid">
+        <section class="step-card" aria-labelledby="sql-object-heading">
+          <p class="step-number" data-i18n="sql.objectNumber">SQL step 1 · Create</p>
+          <h3 id="sql-object-heading" data-i18n="sql.objectTitle">Create an object and its issue event</h3>
+          <p data-i18n="sql.objectExplanation">The demo signs a synthetic object and records its issue event at global register sequence 1. This shows signed input to the simulated SQL log, not a real database write.</p>
+          <button id="sql-object-button" type="button" data-i18n="sql.objectButton">Create the SQL demo object</button>
+          <div id="sql-object-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        </section>
+        <section class="step-card" aria-labelledby="sql-transfer-heading">
+          <p class="step-number" data-i18n="sql.transferNumber">SQL step 2 · Append</p>
+          <h3 id="sql-transfer-heading" data-i18n="sql.transferTitle">Append an Alice to Bob transfer</h3>
+          <p data-i18n="sql.transferExplanation">Alice signs the next hash-linked event and the simulated log assigns global sequence 2. The two events now have a fixed order for one batch.</p>
+          <button id="sql-transfer-button" type="button" disabled data-i18n="sql.transferButton">Append the transfer event</button>
+          <div id="sql-transfer-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        </section>
+        <section class="step-card" aria-labelledby="sql-anchor-heading">
+          <p class="step-number" data-i18n="sql.anchorNumber">SQL step 3 · Anchor</p>
+          <h3 id="sql-anchor-heading" data-i18n="sql.anchorTitle">Build the Merkle batch and anchor it</h3>
+          <p data-i18n="sql.anchorExplanation">The production batch code computes one Merkle root and commits it in one simulated ScooterCoin transaction. A final receipt ties each event hash to that root and its simulated block; this is not real-network consensus.</p>
+          <button id="sql-anchor-button" type="button" disabled data-i18n="sql.anchorButton">Anchor the two-event batch</button>
+          <div id="sql-anchor-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        </section>
+        <section class="step-card" aria-labelledby="sql-export-heading">
+          <p class="step-number" data-i18n="sql.exportNumber">SQL step 4 · Export and verify</p>
+          <h3 id="sql-export-heading" data-i18n="sql.exportTitle">Check both Merkle levels offline</h3>
+          <p data-i18n="sql.exportExplanation">The exported vdo-proof-v1 contains the authoritative SQL receipt and one batch-anchor receipt per event. The real CLI checks signatures, event-to-batch branches and transaction-to-block inclusion without SQL or a chain.</p>
+          <button id="sql-export-button" type="button" disabled data-i18n="sql.exportButton">Export and verify the anchored proof</button>
+          <div class="button-row">
+            <a id="sql-download-link" class="download-link" hidden data-i18n="sql.downloadProof">Download anchored proof</a>
+            <a id="sql-trust-link" class="download-link" hidden data-i18n="sql.downloadTrust">Download trust archive</a>
+          </div>
+          <div id="sql-export-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        </section>
+        <section class="step-card" aria-labelledby="sql-tamper-heading">
+          <p class="step-number" data-i18n="sql.tamperNumber">SQL step 5 · Tamper</p>
+          <h3 id="sql-tamper-heading" data-i18n="sql.tamperTitle">Alter the stored transfer recipient</h3>
+          <p data-i18n="sql.tamperExplanation">Only the in-memory demo copy is changed from Bob to Carol; its signed hash and the downloaded original remain untouched. Verification must reject the altered history with the exact stable verdict shown below.</p>
+          <div class="button-row">
+            <button id="sql-tamper-button" type="button" disabled data-i18n="sql.tamperButton">Alter the stored event and verify</button>
+            <a id="sql-tampered-download-link" class="download-link" hidden data-i18n="sql.downloadTampered">Download rejected proof</a>
+            <button id="sql-original-button" type="button" class="secondary" disabled data-i18n="sql.originalButton">Verify the untouched original</button>
+          </div>
+          <div id="sql-tamper-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+          <div id="sql-original-result" class="step-result" role="status" aria-live="polite" tabindex="-1"></div>
+        </section>
+      </div>
+      <section class="sql-readback" aria-labelledby="sql-readback-heading">
+        <h3 id="sql-readback-heading" data-i18n="sql.readbackHeading">Simulated SQL log and anchor readback</h3>
+        <div id="sql-event-log" aria-live="polite"></div>
+        <div id="sql-batch-details" aria-live="polite"></div>
+      </section>
+      <details class="technical"><summary data-i18n="technical.show">Show technical details</summary><pre id="technical-sql"></pre></details>
+    </section>
+
+    <section id="receipt-panel" class="ledger-section" aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading" data-i18n="receipt.heading">Current object's register receipt</h2>
+      <p id="receipt-empty" data-i18n="receipt.none">Issue an object to see the adapter's real receipt.</p>
+      <p id="receipt-description" hidden></p>
+      <p id="receipt-state" class="receipt-state" role="status" hidden></p>
+      <div id="receipt-values"></div>
+      <details id="receipt-raw" class="technical" hidden>
+        <summary data-i18n="receipt.raw">Show raw receipt JSON</summary>
+        <pre id="receipt-json"></pre>
+      </details>
+      <div id="scootercoin-controls" class="simulator-controls" hidden>
+        <h3 data-i18n="simulator.heading">ScooterCoin simulator controls</h3>
+        <p data-i18n="simulator.help">Mine to increase the real receipt's confirmation depth. Reorganising the tip returns its transaction to the mempool.</p>
+        <div class="button-row">
+          <button id="mine-button" type="button" data-i18n="simulator.mine">Mine a block</button>
+          <button id="reorganise-button" type="button" class="secondary" data-i18n="simulator.reorganise">Reorganise the tip</button>
+        </div>
+      </div>
+      <div class="guarantee-grid" aria-labelledby="guarantee-heading">
+        <h3 id="guarantee-heading" data-i18n="guarantees.heading">What this adapter proves — and does not prove</h3>
+        <section>
+          <h4 data-i18n="guarantees.proves">What it proves</h4>
+          <p id="guarantee-proves"></p>
+        </section>
+        <section>
+          <h4 data-i18n="guarantees.doesNotProve">What it does not prove</h4>
+          <p id="guarantee-does-not-prove"></p>
+        </section>
+      </div>
+    </section>
+
+    <section aria-labelledby="timeline-heading" class="ledger-section">
+      <h2 id="timeline-heading" data-i18n="timeline.heading">Event timeline from the register</h2>
+      <p data-i18n="timeline.intro">All events are retained. The current holder is identified from the register's single head.</p>
+      <div id="event-timeline" aria-live="polite"></div>
+    </section>
+
+    <section class="ledger-section" aria-labelledby="testdata-heading">
+      <h2 id="testdata-heading" data-i18n="identities.heading">Synthetic identities</h2>
+      <p data-i18n="identities.intro">The labels are demonstration data. Only public key references are shown; private keys never leave the demo host's signing component.</p>
+      <div id="testdata-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Local P10 demonstration · no customer data · no external services · no real keys or assets.</p>
+  </footer>
+
+  <noscript data-i18n="noscript">The demonstration requires JavaScript to call the local demo host. No external resources are used.</noscript>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

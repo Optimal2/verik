@@ -1,0 +1,58 @@
+// Copyright the Hyperledger Fabric contributors. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+//
+// Source: https://github.com/hyperledger/fabric-protos
+// Modified by Optimal2 AB for Verik: reduced to a wire-compatible subset of the
+// messages and fields that Verik uses, with the C# namespace option set for this
+// project. This file is not the original Hyperledger Fabric definition.
+//
+// Wire-compatible subset of Hyperledger Fabric's Apache-2.0 peer protocol definitions.
+syntax = "proto3";
+option csharp_namespace = "Hyperledger.Fabric.Protos";
+package protos;
+import "common.proto";
+
+message SignedProposal { bytes proposal_bytes = 1; bytes signature = 2; }
+message Proposal { bytes header = 1; bytes payload = 2; bytes extension = 3; }
+message ChaincodeProposalPayload { bytes input = 1; map<string, bytes> transient_map = 2; }
+message ChaincodeInput { repeated bytes args = 1; }
+message ChaincodeID { string name = 1; string version = 2; string path = 3; }
+message ChaincodeHeaderExtension { ChaincodeID chaincode_id = 2; }
+message Response { int32 status = 2; string message = 3; bytes payload = 4; }
+message ProcessedTransaction { common.Envelope transaction_envelope = 1; TxValidationCode validationCode = 2; }
+message Transaction { repeated TransactionAction actions = 2; }
+message TransactionAction { bytes header = 1; bytes payload = 2; }
+message ChaincodeActionPayload { bytes chaincode_proposal_payload = 1; ChaincodeEndorsedAction action = 2; }
+message ChaincodeEndorsedAction { bytes proposal_response_payload = 2; repeated Endorsement endorsements = 3; }
+message Endorsement { bytes endorser = 1; bytes signature = 2; }
+
+enum TxValidationCode {
+  VALID = 0;
+  NIL_ENVELOPE = 1;
+  BAD_PAYLOAD = 2;
+  BAD_COMMON_HEADER = 3;
+  BAD_CREATOR_SIGNATURE = 4;
+  INVALID_ENDORSER_TRANSACTION = 5;
+  INVALID_CONFIG_TRANSACTION = 6;
+  UNSUPPORTED_TX_PAYLOAD = 7;
+  BAD_PROPOSAL_TXID = 8;
+  DUPLICATE_TXID = 9;
+  ENDORSEMENT_POLICY_FAILURE = 10;
+  MVCC_READ_CONFLICT = 11;
+  PHANTOM_READ_CONFLICT = 12;
+  UNKNOWN_TX_TYPE = 13;
+  TARGET_CHAIN_NOT_FOUND = 14;
+  MARSHAL_TX_ERROR = 15;
+  NIL_TXACTION = 16;
+  EXPIRED_CHAINCODE = 17;
+  CHAINCODE_VERSION_CONFLICT = 18;
+  BAD_HEADER_EXTENSION = 19;
+  BAD_CHANNEL_HEADER = 20;
+  BAD_RESPONSE_PAYLOAD = 21;
+  BAD_RWSET = 22;
+  ILLEGAL_WRITESET = 23;
+  INVALID_WRITESET = 24;
+  INVALID_CHAINCODE = 25;
+  NOT_VALIDATED = 254;
+  INVALID_OTHER_REASON = 255;
+}

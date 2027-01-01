@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Register.PostgreSql</RootNamespace>
+    <AssemblyName>Vdo.Register.PostgreSql</AssemblyName>
+    <Description>PostgreSQL register adapter using serializable stored-function writes.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\Vdo.Register.Abstractions\Vdo.Register.Abstractions.csproj" />
+    <ProjectReference Include="..\Vdo.Register.ScooterCoin\Vdo.Register.ScooterCoin.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\deploy\local\postgresql\migrations\PostgresMigrationRunner.cs" Link="Migrations\PostgresMigrationRunner.cs" />
+  </ItemGroup>
+</Project>

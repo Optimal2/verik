@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Register.ScooterCoin</RootNamespace>
+    <AssemblyName>Vdo.Register.ScooterCoin</AssemblyName>
+    <Description>ScooterCoin anchor and client-validated transfer adapters for the local deterministic simulator.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\Vdo.Register.Abstractions\Vdo.Register.Abstractions.csproj" />
+    <ProjectReference Include="..\..\deploy\local\scootercoin-sim\src\ScooterCoinSim\ScooterCoinSim.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,46 @@
+{
+  "format": "vdo-trust-archive-v1",
+  "version": 1,
+  "keys": [
+    {
+      "key_id": "vdo-key:WDARThgSBDWVmOqckMCm4atdhoBTY-6v2uZ84LPzoJE",
+      "suite": "ed25519",
+      "public_key": "escOmYBpr6DX8nW5zSJChSZDWuoXIR0s1EybHme8feI",
+      "role": "issuer",
+      "network": "vdo-synthetic-p08b:2233445566778899aabbccddeeff00112233445566778899aabbccddeeff0011",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2035-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:ZLmygjUv7WQArYWh1hR-sRK4MlbeTf4Rd1m7rrb0wUQ",
+      "suite": "ed25519",
+      "public_key": "FYQFLUPDjxy29lBJRp9cat78FFhUaMD2qjhcbyUwpBE",
+      "role": "owner",
+      "network": "vdo-synthetic-p08b:2233445566778899aabbccddeeff00112233445566778899aabbccddeeff0011",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2035-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:rk5y0eN_qxfH7TAz0zZR923dJ7wXcHOVyQAJiooLON0",
+      "suite": "ed25519",
+      "public_key": "fxcR2llyPpeu5eBvoF7CRb2GiTQ76FaQOrLYmANR2Wo",
+      "role": "register",
+      "network": "vdo-synthetic-p08b:2233445566778899aabbccddeeff00112233445566778899aabbccddeeff0011",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2035-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:-z0i_M1tmgX3k4H0_hRDdfFCe_-ZlhUroMGlJnm5JE0",
+      "suite": "ed25519",
+      "public_key": "M_WoneRwOVuGVg9aUXEvz4xp4-ow1iBbylCLF_x5c_E",
+      "role": "exporter",
+      "network": "vdo-synthetic-p08b:2233445566778899aabbccddeeff00112233445566778899aabbccddeeff0011",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2035-01-01T00:00:00.000Z",
+      "successor": null
+    }
+  ]
+}

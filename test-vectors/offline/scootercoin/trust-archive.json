@@ -1,0 +1,66 @@
+{
+  "format": "vdo-trust-archive-v1",
+  "version": 1,
+  "keys": [
+    {
+      "key_id": "vdo-key:J5L0NKfgMJTtvW_rffuMtpuVhW3dGQZgcR6Qpt3tlIw",
+      "suite": "ed25519",
+      "public_key": "vbKw0ke3IKaApUbxv8uTF8kUHluoR8PGcFd-W5AMHpQ",
+      "role": "issuer",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:JjPET5HYwdyGPLBzwqVTwwZ10qVKwq4QM4MS3DrYmks",
+      "suite": "ed25519",
+      "public_key": "cXmxJSvyCePWQ2JDSkFvBgWqe7R-PnVkNB3VOPyWftA",
+      "role": "owner",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:zNoZCq-OpbjLQkdAWdQ-ft5GUzXAkHiZ5p7fscr5ZnQ",
+      "suite": "ed25519",
+      "public_key": "EDzPdP_h1c4Q5ItK2j2fQEAEPROg2AF79k6HB_5_Cgo",
+      "role": "owner",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:bp3nPK4WAzuMITawXNKGdjUG6IemhQEWKWlytiXFNYY",
+      "suite": "ed25519",
+      "public_key": "I_vIt18H7ciS0j8DjfBwQEKdMwjj8YwkRLRCLSROM8g",
+      "role": "owner",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:M_AHM942wqKgxCJ87l2w7NfyFoHg8Se9A5wWcgtOOEc",
+      "suite": "ed25519",
+      "public_key": "4eqEyborwuakxrSrGkUWyR9d0CNqaqiCVLFWiUycyr8",
+      "role": "register",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    },
+    {
+      "key_id": "vdo-key:gJ3BBKxgRJkDxIvVtiPFK5NfTff_DVjwDSNLjcq4tng",
+      "suite": "ed25519",
+      "public_key": "5D9oL5rXcTlSIXrSrlizyG6u0EHdzx4AsllvibQPE1g",
+      "role": "exporter",
+      "network": "scootercoin-simnet",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2030-01-01T00:00:00.000Z",
+      "successor": null
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+// Copyright the Hyperledger Fabric contributors. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+//
+// Source: https://github.com/hyperledger/fabric-protos
+// Modified by Optimal2 AB for Verik: reduced to a wire-compatible subset of the
+// messages and fields that Verik uses, with the C# namespace option set for this
+// project. This file is not the original Hyperledger Fabric definition.
+//
+// Wire-compatible subset of Hyperledger Fabric's Apache-2.0 protocol definitions.
+// Source: https://github.com/hyperledger/fabric-protos (gateway, peer, common and msp).
+syntax = "proto3";
+
+option csharp_namespace = "Hyperledger.Fabric.Protos";
+package gateway;
+
+import "peer.proto";
+import "common.proto";
+
+service Gateway {
+  rpc Endorse(EndorseRequest) returns (EndorseResponse);
+  rpc Submit(SubmitRequest) returns (SubmitResponse);
+  rpc CommitStatus(SignedCommitStatusRequest) returns (CommitStatusResponse);
+  rpc Evaluate(EvaluateRequest) returns (EvaluateResponse);
+}
+
+message EndorseRequest {
+  string transaction_id = 1;
+  string channel_id = 2;
+  protos.SignedProposal proposed_transaction = 3;
+  repeated string endorsing_organizations = 4;
+}
+message EndorseResponse { common.Envelope prepared_transaction = 1; }
+message SubmitRequest {
+  string transaction_id = 1;
+  string channel_id = 2;
+  common.Envelope prepared_transaction = 3;
+}
+message SubmitResponse {}
+message SignedCommitStatusRequest { bytes request = 1; bytes signature = 2; }
+message CommitStatusRequest {
+  string transaction_id = 1;
+  string channel_id = 2;
+  bytes identity = 3;
+}
+message CommitStatusResponse {
+  protos.TxValidationCode result = 1;
+  uint64 block_number = 2;
+}
+message EvaluateRequest {
+  string transaction_id = 1;
+  string channel_id = 2;
+  protos.SignedProposal proposed_transaction = 3;
+  repeated string target_organizations = 4;
+}
+message EvaluateResponse { protos.Response result = 1; }

@@ -1,0 +1,30 @@
+{
+  "format": "vdo-fabric-msp-trust-v1",
+  "channel_id": "vdo-other-synthetic-channel",
+  "genesis_hash": "2233445566778899aabbccddeeff00112233445566778899aabbccddeeff0011",
+  "chaincode_name": "vdo-fabric-chaincode-v1",
+  "chaincode_version": "1.0.0",
+  "package_id": "vdo-fabric-chaincode-v1:ffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100",
+  "required_endorsing_organizations": [
+    "Org1MSP",
+    "Org2MSP"
+  ],
+  "required_committing_organizations": [
+    "Org1MSP",
+    "Org2MSP"
+  ],
+  "anchors": [
+    {
+      "msp_id": "Org1MSP",
+      "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIBVzCB/KADAgECAhBWSWeGLuR/s3bF5AXV/a/fMAwGCCqGSM49BAMCBQAwHjEc\nMBoGA1UEAwwTc3ludGhldGljLXAwOGItb3JnMTAeFw0yMDAxMDEwMDAwMDBaFw0z\nNTAxMDEwMDAwMDBaMB4xHDAaBgNVBAMME3N5bnRoZXRpYy1wMDhiLW9yZzEwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARz0oexWKIXzfjHqteAzJjk8/4/PvIp/nNo\n4ID2MXfVBih9GjnIl00YWHKboIdNUVprSCscAsXbHSCHkSonxc29oxowGDAJBgNV\nHRMEAjAAMAsGA1UdDwQEAwIHgDAMBggqhkjOPQQDAgUAA0gAMEUCIEhAXRL0vc/9\n8Ejw0Ca/5h4/5MinpfcO6sG1lUk05AlzAiEAq6bY6tl/kpugwWj0SErNGi6gB/lg\nru17tiQHQ81Lbmo=\n-----END CERTIFICATE-----\n",
+      "not_before": "2020-01-01T00:00:00.000Z",
+      "not_after": "2035-01-01T00:00:00.000Z"
+    },
+    {
+      "msp_id": "Org2MSP",
+      "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIBVzCB/KADAgECAhBdZgsWjGURHj1KPVM1g499MAwGCCqGSM49BAMCBQAwHjEc\nMBoGA1UEAwwTc3ludGhldGljLXAwOGItb3JnMjAeFw0yMDAxMDEwMDAwMDBaFw0z\nNTAxMDEwMDAwMDBaMB4xHDAaBgNVBAMME3N5bnRoZXRpYy1wMDhiLW9yZzIwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAATvKqF\u002B7W2bbsW4HmT5lCgBKIWvxlNrRxc5\nn323VDsqzTMlMwP\u002BItqzTzkoR3A4X5df48S0WwhviwWhaDhR3ylooxowGDAJBgNV\nHRMEAjAAMAsGA1UdDwQEAwIHgDAMBggqhkjOPQQDAgUAA0gAMEUCIQCyxlu9Cb\u002Bz\n95gKDOYmOPaBuABYCYdmRcZqRWX85/nttAIgRn2p66jZh2mNjCZDCtxOdC\u002BfJuiW\nnH5xxhSQbCbBYCI=\n-----END CERTIFICATE-----\n",
+      "not_before": "2020-01-01T00:00:00.000Z",
+      "not_after": "2035-01-01T00:00:00.000Z"
+    }
+  ]
+}

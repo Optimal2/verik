@@ -1,0 +1,85 @@
+Capabilities:
+  Channel: &ChannelCapabilities { V2_0: true }
+  Orderer: &OrdererCapabilities { V2_0: true }
+  Application: &ApplicationCapabilities { V2_5: true }
+
+Organizations:
+  - &OrdererOrg
+    Name: Orderer
+    ID: OrdererMSP
+    MSPDir: generated/crypto/ordererOrganizations/orderer.synthetic.test/msp
+    Policies:
+      Readers: { Type: Signature, Rule: "OR('OrdererMSP.member')" }
+      Writers: { Type: Signature, Rule: "OR('OrdererMSP.member')" }
+      Admins: { Type: Signature, Rule: "OR('OrdererMSP.admin')" }
+  - &Org1
+    Name: Org1
+    ID: Org1MSP
+    MSPDir: generated/crypto/peerOrganizations/org1.synthetic.test/msp
+    Policies: &OrgPolicies
+      Readers: { Type: Signature, Rule: "OR('Org1MSP.member')" }
+      Writers: { Type: Signature, Rule: "OR('Org1MSP.member')" }
+      Admins: { Type: Signature, Rule: "OR('Org1MSP.admin')" }
+      Endorsement: { Type: Signature, Rule: "OR('Org1MSP.peer')" }
+    AnchorPeers:
+      - { Host: peer0.org1.synthetic.test, Port: 7051 }
+  - &Org2
+    Name: Org2
+    ID: Org2MSP
+    MSPDir: generated/crypto/peerOrganizations/org2.synthetic.test/msp
+    Policies:
+      Readers: { Type: Signature, Rule: "OR('Org2MSP.member')" }
+      Writers: { Type: Signature, Rule: "OR('Org2MSP.member')" }
+      Admins: { Type: Signature, Rule: "OR('Org2MSP.admin')" }
+      Endorsement: { Type: Signature, Rule: "OR('Org2MSP.peer')" }
+    AnchorPeers:
+      - { Host: peer0.org2.synthetic.test, Port: 7051 }
+
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  Addresses: [orderer.synthetic.test:7050]
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 2 MB
+    PreferredMaxBytes: 512 KB
+  Capabilities: *OrdererCapabilities
+  Policies:
+    Readers: { Type: ImplicitMeta, Rule: ANY Readers }
+    Writers: { Type: ImplicitMeta, Rule: ANY Writers }
+    Admins: { Type: ImplicitMeta, Rule: MAJORITY Admins }
+    BlockValidation: { Type: ImplicitMeta, Rule: ANY Writers }
+  EtcdRaft:
+    Consenters:
+      - Host: orderer.synthetic.test
+        Port: 7050
+        ClientTLSCert: generated/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/server.crt
+        ServerTLSCert: generated/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/server.crt
+
+Application: &ApplicationDefaults
+  Capabilities: *ApplicationCapabilities
+  Organizations:
+  Policies:
+    Readers: { Type: ImplicitMeta, Rule: ANY Readers }
+    Writers: { Type: ImplicitMeta, Rule: ANY Writers }
+    Admins: { Type: ImplicitMeta, Rule: MAJORITY Admins }
+    LifecycleEndorsement: { Type: ImplicitMeta, Rule: MAJORITY Endorsement }
+    Endorsement: { Type: ImplicitMeta, Rule: MAJORITY Endorsement }
+
+Channel: &ChannelDefaults
+  Capabilities: *ChannelCapabilities
+  Policies:
+    Readers: { Type: ImplicitMeta, Rule: ANY Readers }
+    Writers: { Type: ImplicitMeta, Rule: ANY Writers }
+    Admins: { Type: ImplicitMeta, Rule: MAJORITY Admins }
+
+Profiles:
+  VdoChannel:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations: [*OrdererOrg]
+    Application:
+      <<: *ApplicationDefaults
+      Organizations: [*Org1, *Org2]
+    Consortium: VdoSyntheticConsortium

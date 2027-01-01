@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Cli</RootNamespace>
+    <AssemblyName>vdo</AssemblyName>
+    <Description>Offline command-line verifier for vdo-proof-v1.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="vdo-dev" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\Vdo.Crypto\Vdo.Crypto.csproj" />
+    <ProjectReference Include="..\Vdo.Register.Fabric\Vdo.Register.Fabric.csproj" />
+  </ItemGroup>
+</Project>

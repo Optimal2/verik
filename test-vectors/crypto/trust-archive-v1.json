@@ -1,0 +1,26 @@
+{
+  "format": "vdo-trust-archive-v1",
+  "version": 3,
+  "keys": [
+    {
+      "key_id": "vdo-key:LToDtIfGe6xMagWDRsAqdoyiLXiqlECHYvi8NzqwJ_M",
+      "suite": "ed25519",
+      "public_key": "j7bW7qC6GE9q9OjcNStEWvmnb_SeVXDJyOyishTsEGo",
+      "role": "issuer",
+      "network": "synthetic-memory-network",
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_to": "2027-01-01T00:00:00.000Z",
+      "successor": "vdo-key:i8lxgu6rDRK1IhxvHQVbg9oL0pd_RRB_MwrA4CnCkf4"
+    },
+    {
+      "key_id": "vdo-key:i8lxgu6rDRK1IhxvHQVbg9oL0pd_RRB_MwrA4CnCkf4",
+      "suite": "ed25519",
+      "public_key": "JioHlT7UKkxHTF5Hs8E3VDiQWi5El0whETbkY3Zk_pw",
+      "role": "issuer",
+      "network": "synthetic-memory-network",
+      "valid_from": "2027-01-01T00:00:00.000Z",
+      "valid_to": null,
+      "successor": null
+    }
+  ]
+}

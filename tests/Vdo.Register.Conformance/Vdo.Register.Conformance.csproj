@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+    <Description>Reusable xUnit conformance cases for every register adapter.</Description>
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Register.Abstractions\Vdo.Register.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

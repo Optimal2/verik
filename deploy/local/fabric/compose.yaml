@@ -1,0 +1,99 @@
+name: vdo-fabric-synthetic
+services:
+  orderer:
+    image: hyperledger/fabric-orderer:2.5.12
+    environment:
+      FABRIC_LOGGING_SPEC: INFO
+      ORDERER_GENERAL_LISTENADDRESS: 0.0.0.0
+      ORDERER_GENERAL_LISTENPORT: 7050
+      ORDERER_GENERAL_LOCALMSPID: OrdererMSP
+      ORDERER_GENERAL_LOCALMSPDIR: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/msp
+      ORDERER_GENERAL_BOOTSTRAPMETHOD: none
+      ORDERER_CHANNELPARTICIPATION_ENABLED: "true"
+      ORDERER_ADMIN_LISTENADDRESS: 0.0.0.0
+      ORDERER_ADMIN_LISTENPORT: 7053
+      ORDERER_ADMIN_TLS_ENABLED: "true"
+      ORDERER_ADMIN_TLS_CERTIFICATE: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/server.crt
+      ORDERER_ADMIN_TLS_PRIVATEKEY: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/server.key
+      ORDERER_ADMIN_TLS_ROOTCAS: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/ca.crt
+      ORDERER_GENERAL_TLS_ENABLED: "true"
+      ORDERER_GENERAL_TLS_CERTIFICATE: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/server.crt
+      ORDERER_GENERAL_TLS_PRIVATEKEY: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/server.key
+      ORDERER_GENERAL_TLS_ROOTCAS: /etc/fabric/crypto/ordererOrganizations/orderer.synthetic.test/orderers/orderer.orderer.synthetic.test/tls/ca.crt
+    volumes:
+      - ./generated:/etc/fabric/crypto:ro
+      - orderer-data:/var/hyperledger/production/orderer
+    networks: [fabric]
+
+  peer0-org1:
+    image: hyperledger/fabric-peer:2.5.12
+    environment: &peer-environment
+      FABRIC_LOGGING_SPEC: INFO
+      CORE_PEER_ADDRESSAUTODETECT: "false"
+      CORE_PEER_GOSSIP_USELEADERELECTION: "true"
+      CORE_PEER_GOSSIP_ORGLEADER: "true"
+      CORE_PEER_GOSSIP_BOOTSTRAP: ""
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_TLS_CERT_FILE: /etc/fabric/crypto/peer/tls/server.crt
+      CORE_PEER_TLS_KEY_FILE: /etc/fabric/crypto/peer/tls/server.key
+      CORE_PEER_TLS_ROOTCERT_FILE: /etc/fabric/crypto/peer/tls/ca.crt
+      CORE_PEER_MSPCONFIGPATH: /etc/fabric/crypto/peer/msp
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: 0.0.0.0:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: ""
+      CORE_PEER_LOCALMSPID: Org1MSP
+      CORE_PEER_ID: peer0.org1.synthetic.test
+      CORE_PEER_ADDRESS: peer0.org1.synthetic.test:7051
+      CORE_OPERATIONS_LISTENADDRESS: 0.0.0.0:9443
+      CORE_VM_ENDPOINT: unix:///host/var/run/docker.sock
+      CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE: vdo-fabric-synthetic_fabric
+    hostname: peer0.org1.synthetic.test
+    volumes:
+      - ./generated/crypto/peerOrganizations/org1.synthetic.test/peers/peer0.org1.synthetic.test:/etc/fabric/crypto/peer:ro
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - peer1-data:/var/hyperledger/production
+    ports: ["127.0.0.1:7041:7051"]
+    networks: [fabric]
+    depends_on: [orderer]
+
+  peer0-org2:
+    image: hyperledger/fabric-peer:2.5.12
+    environment:
+      <<: *peer-environment
+      CORE_PEER_LOCALMSPID: Org2MSP
+      CORE_PEER_ID: peer0.org2.synthetic.test
+      CORE_PEER_ADDRESS: peer0.org2.synthetic.test:7051
+      CORE_PEER_CHAINCODEADDRESS: peer0.org2.synthetic.test:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+    hostname: peer0.org2.synthetic.test
+    volumes:
+      - ./generated/crypto/peerOrganizations/org2.synthetic.test/peers/peer0.org2.synthetic.test:/etc/fabric/crypto/peer:ro
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - peer2-data:/var/hyperledger/production
+    ports: ["127.0.0.1:9041:7051"]
+    networks: [fabric]
+    depends_on: [orderer]
+
+  cli:
+    image: hyperledger/fabric-tools:2.5.12
+    working_dir: /opt/vdo
+    environment:
+      FABRIC_CFG_PATH: /opt/vdo
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_MSPCONFIGPATH: /opt/vdo/generated/crypto/peerOrganizations/org1.synthetic.test/users/Admin@org1.synthetic.test/msp
+      CORE_PEER_LOCALMSPID: Org1MSP
+      CORE_PEER_ADDRESS: peer0.org1.synthetic.test:7051
+      CORE_PEER_TLS_ROOTCERT_FILE: /opt/vdo/generated/crypto/peerOrganizations/org1.synthetic.test/peers/peer0.org1.synthetic.test/tls/ca.crt
+    volumes:
+      - .:/opt/vdo
+      - ../../..:/opt/vdo/repository:ro
+    networks: [fabric]
+    depends_on: [peer0-org1, peer0-org2]
+    command: ["sleep", "infinity"]
+
+volumes: { orderer-data: null, peer1-data: null, peer2-data: null }
+networks:
+  fabric:
+    driver: bridge
+    internal: true

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ScooterCoinSim</AssemblyName>
+    <RootNamespace>ScooterCoinSim</RootNamespace>
+  </PropertyGroup>
+</Project>

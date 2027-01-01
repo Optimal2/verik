@@ -1,0 +1,11 @@
+Verik
+Copyright 2026-2027 Optimal2 AB
+
+This product includes software developed by Optimal2 AB.
+
+This product includes protocol definitions derived from Hyperledger Fabric
+(https://github.com/hyperledger/fabric-protos).
+Copyright the Hyperledger Fabric contributors. All rights reserved.
+Licensed under the Apache License, Version 2.0.
+The files under src/Vdo.Register.Fabric/Protos/ are a reduced and modified
+subset of those definitions; each file states that it has been changed.

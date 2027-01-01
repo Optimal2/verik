@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Core</RootNamespace>
+    <AssemblyName>Vdo.Core</AssemblyName>
+    <Description>Strict v1 object and proof formats, JCS canonicalisation and hash bindings.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vdo.Core.Tests" />
+  </ItemGroup>
+</Project>

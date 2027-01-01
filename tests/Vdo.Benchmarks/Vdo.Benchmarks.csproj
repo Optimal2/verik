@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Benchmarks</RootNamespace>
+    <AssemblyName>Vdo.Benchmarks</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Description>Opt-in Stopwatch benchmarks for local synthetic VDO workloads.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vdo.Cli\Vdo.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Crypto\Vdo.Crypto.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Register.Abstractions\Vdo.Register.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Register.Memory\Vdo.Register.Memory.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Register.PostgreSql\Vdo.Register.PostgreSql.csproj" />
+    <ProjectReference Include="..\..\src\Vdo.Register.ScooterCoin\Vdo.Register.ScooterCoin.csproj" />
+  </ItemGroup>
+</Project>

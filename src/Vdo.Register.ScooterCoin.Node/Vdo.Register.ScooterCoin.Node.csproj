@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Register.ScooterCoin.Node</RootNamespace>
+    <AssemblyName>Vdo.Register.ScooterCoin.Node</AssemblyName>
+    <Description>Safety-bound JSON-RPC node client for ScooterCoin anchoring.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\Vdo.Register.Abstractions\Vdo.Register.Abstractions.csproj" />
+    <ProjectReference Include="..\Vdo.Register.ScooterCoin\Vdo.Register.ScooterCoin.csproj" />
+  </ItemGroup>
+</Project>

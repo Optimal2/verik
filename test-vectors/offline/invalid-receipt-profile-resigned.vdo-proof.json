@@ -1,0 +1,145 @@
+{
+  "format": "vdo-proof-v1",
+  "proof_id": "77777777-7777-4777-8777-777777777777",
+  "exported_at": "2026-02-03T10:20:30.123Z",
+  "object": {
+    "format": "vdo-object-v1",
+    "object_id": "66666666-6666-4666-8666-666666666666",
+    "issuer": {
+      "key_id": "vdo-key:eaVgSnP9gcc0HqhHWKk7e30LBDbtZv7tXlMwpW0b97g",
+      "suite": "ed25519",
+      "public_key": "zQoXhu7tKwI1zTcvDo7ota_BdNj1KTVFiyCvksm0gZw"
+    },
+    "owner": {
+      "key_id": "vdo-key:a6yzdJTp-MMQrjSFVUsk7mVHePdlBZ5NGfw-lJGsrHI",
+      "suite": "ed25519",
+      "public_key": "q7mv9KJAtYRQw_D5t3Il6pXWHleB7GUYmFudbM8QcjY"
+    },
+    "created_at": "2026-02-03T10:15:30.123Z",
+    "claims": {
+      "course": "P06-OFFLINE",
+      "synthetic": true
+    },
+    "payload": {
+      "media_type": "application/octet-stream",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "SjGnMZqZuW-jlOfstZjc9bqtgxQ0oO1AcbXvAT5lJ5g"
+      },
+      "size_bytes": 23
+    },
+    "register": {
+      "track": "memory",
+      "network": "synthetic-p06-memory",
+      "protocol_version": "vdo-memory-register-v1"
+    },
+    "hash_algorithm": "sha-256",
+    "issuer_signature": {
+      "suite": "ed25519",
+      "key_id": "vdo-key:eaVgSnP9gcc0HqhHWKk7e30LBDbtZv7tXlMwpW0b97g",
+      "value": "ZVRuXmARuhe9GKg-FFrLK3Dv8NV0nRneKgBuKQTLALGpnXVP0a1vGZP1VgoVKM8j0_VktZCrPTmQnAFszLG1AQ"
+    }
+  },
+  "history": [
+    {
+      "event_version": 1,
+      "sequence": 0,
+      "operation": "issue",
+      "object_id": "66666666-6666-4666-8666-666666666666",
+      "object_hash": "UJ2SK_FT76CaEs4E7wwL3ToHBSEhW2BatyTICruKC2o",
+      "previous_hash": null,
+      "actor": {
+        "key_id": "vdo-key:eaVgSnP9gcc0HqhHWKk7e30LBDbtZv7tXlMwpW0b97g",
+        "suite": "ed25519",
+        "public_key": "zQoXhu7tKwI1zTcvDo7ota_BdNj1KTVFiyCvksm0gZw"
+      },
+      "recipient": {
+        "key_id": "vdo-key:a6yzdJTp-MMQrjSFVUsk7mVHePdlBZ5NGfw-lJGsrHI",
+        "suite": "ed25519",
+        "public_key": "q7mv9KJAtYRQw_D5t3Il6pXWHleB7GUYmFudbM8QcjY"
+      },
+      "occurred_at": "2026-02-03T10:15:31.123Z",
+      "reason": null,
+      "event_hash": "_BIGz8Blf1KBsftxFRaR3F-AV5o4ALhwma13RbI2lM8",
+      "signatures": [
+        {
+          "suite": "ed25519",
+          "key_id": "vdo-key:eaVgSnP9gcc0HqhHWKk7e30LBDbtZv7tXlMwpW0b97g",
+          "value": "_AyOvEjP4kImHgt4edZ-BgFs7_7pXOVfvniebUSVZNH4pF-RZwfueLB9PLUT5o9ACXo_pI43468yNwZMsC9dCw"
+        }
+      ]
+    },
+    {
+      "event_version": 1,
+      "sequence": 1,
+      "operation": "transfer",
+      "object_id": "66666666-6666-4666-8666-666666666666",
+      "object_hash": "UJ2SK_FT76CaEs4E7wwL3ToHBSEhW2BatyTICruKC2o",
+      "previous_hash": "_BIGz8Blf1KBsftxFRaR3F-AV5o4ALhwma13RbI2lM8",
+      "actor": {
+        "key_id": "vdo-key:a6yzdJTp-MMQrjSFVUsk7mVHePdlBZ5NGfw-lJGsrHI",
+        "suite": "ed25519",
+        "public_key": "q7mv9KJAtYRQw_D5t3Il6pXWHleB7GUYmFudbM8QcjY"
+      },
+      "recipient": {
+        "key_id": "vdo-key:XuPPye9Z_bPujTQy8SI_gRglSXgi1reNR-w1bwffdPA",
+        "suite": "ed25519",
+        "public_key": "Y_hx4ROYrIUbjWs5dbQMuEfuTQmrVFkguJNt-ciT2O8"
+      },
+      "occurred_at": "2026-02-03T10:15:32.123Z",
+      "reason": null,
+      "event_hash": "zO3oWCSIv-ZB2mKI8Kra97kgt394_e7hS_s8guWq_EA",
+      "signatures": [
+        {
+          "suite": "ed25519",
+          "key_id": "vdo-key:a6yzdJTp-MMQrjSFVUsk7mVHePdlBZ5NGfw-lJGsrHI",
+          "value": "cWAO3TFJJLF4G1otTsJROqV9_2tf8JVCV9egyEtIGjtZi700dh3zoxig0xFs8N_CQ8iPk5P7xkUDUWeuccy3BA"
+        }
+      ]
+    }
+  ],
+  "head": {
+    "sequence": 1,
+    "event_hash": "zO3oWCSIv-ZB2mKI8Kra97kgt394_e7hS_s8guWq_EA",
+    "state": "active",
+    "owner": {
+      "key_id": "vdo-key:XuPPye9Z_bPujTQy8SI_gRglSXgi1reNR-w1bwffdPA",
+      "suite": "ed25519",
+      "public_key": "Y_hx4ROYrIUbjWs5dbQMuEfuTQmrVFkguJNt-ciT2O8"
+    }
+  },
+  "receipts": [
+    {
+      "track": "memory",
+      "network": "synthetic-p06-memory",
+      "protocol_version": "vdo-memory-register-v1",
+      "object_id": "66666666-6666-4666-8666-666666666666",
+      "event_hash": "zO3oWCSIv-ZB2mKI8Kra97kgt394_e7hS_s8guWq_EA",
+      "sequence": 1,
+      "role": "authoritative",
+      "status": "final",
+      "observed_at": "2026-02-03T10:17:30.123Z",
+      "details": {
+        "register_sequence": 2,
+        "test_only": false
+      },
+      "receipt_hash": "q4xMFUhG6eBW8TJdwfBr5-HcIwflPz2taTCS1eU6tm4",
+      "receipt_signature": {
+        "suite": "ed25519",
+        "key_id": "vdo-key:aKfp5zJNnvLr3xnVQYw2DsnRJANGggwssPdLnGCPFnU",
+        "value": "P7eo-VuS90RuqqeFsJ5i6_Pk0R2VHkFeOfnpuavDgAH9n_BfuBtc8YdvSraQEoSB6B1JilJRegC3jEjEGDlsBw"
+      }
+    }
+  ],
+  "exporter": {
+    "key_id": "vdo-key:ixCO-gA--gpma9uCb26J5mTc-CDneA36pKE_EUxS0-Q",
+    "suite": "ed25519",
+    "public_key": "Kv5Tu8ItBS4IcN6yr-defX4JgfqcTwJ9UBT49cepv10"
+  },
+  "proof_hash": "5y9Q9Ta8eKOkBBd30biv0XSt7g1xYSEJvHP3s0f4zk0",
+  "proof_signature": {
+    "suite": "ed25519",
+    "key_id": "vdo-key:ixCO-gA--gpma9uCb26J5mTc-CDneA36pKE_EUxS0-Q",
+    "value": "hgIRlaqgUAt1jmPNbkcoNwiImSicoYnrRgUeAsaNwxFOaP6mdBPrt7xeeR3_ZAisgEP7wrHeCtXvA4r0lVXvBw"
+  }
+}

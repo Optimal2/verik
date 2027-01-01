@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vdo.Register.Fabric</RootNamespace>
+    <AssemblyName>Vdo.Register.Fabric</AssemblyName>
+    <Description>Hyperledger Fabric register adapter, Gateway gRPC client and offline receipt verification.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="All" />
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="Protos\*.proto" ProtoRoot="Protos" GrpcServices="Client" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Vdo.Core\Vdo.Core.csproj" />
+    <ProjectReference Include="..\Vdo.Register.Abstractions\Vdo.Register.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

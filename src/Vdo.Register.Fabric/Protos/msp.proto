@@ -1,0 +1,13 @@
+// Copyright the Hyperledger Fabric contributors. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+//
+// Source: https://github.com/hyperledger/fabric-protos
+// Modified by Optimal2 AB for Verik: reduced to a wire-compatible subset of the
+// messages and fields that Verik uses, with the C# namespace option set for this
+// project. This file is not the original Hyperledger Fabric definition.
+//
+// Wire-compatible subset of Hyperledger Fabric's Apache-2.0 MSP protocol definitions.
+syntax = "proto3";
+option csharp_namespace = "Hyperledger.Fabric.Protos";
+package msp;
+message SerializedIdentity { string mspid = 1; bytes id_bytes = 2; }

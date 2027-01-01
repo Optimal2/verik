@@ -1,0 +1,28 @@
+{
+  "format": "vdo-p11-row-manifest-v1",
+  "rows": [
+    { "row": "A-ISSUE", "test": "AIssuePostgreSqlServiceIssueIsFinalAndVerifiable", "allow_skip": false },
+    { "row": "A-TRANSFER", "test": "ATransferPostgreSqlServiceMovesOwnerAndRejectsOldHead", "allow_skip": false },
+    { "row": "A-EXPORT", "test": "AExportPostgreSqlServiceExportsSignedFinalProof", "allow_skip": false },
+    { "row": "A-OFFLINE", "test": "AOfflineRealCliVerifiesAfterServiceAndPostgreSqlStop", "allow_skip": false },
+    { "row": "A-TAMPER", "test": "ATamperSixRealCliCopiesAreRejectedWithoutChangingOriginal", "allow_skip": false },
+    { "row": "A-RACE", "test": "ARaceTwoRealHttpTransfersHaveExactlyOneWinner", "allow_skip": false },
+    { "row": "A-REVOKE", "test": "ARevokePostgreSqlServiceTerminatesHistoryAndExportsRevokedState", "allow_skip": false },
+    { "row": "A-REPLAY", "test": "AReplayCanonicalExportTwiceInTwoEmptyPostgreSqlDatabasesIsIdentical", "allow_skip": false },
+    { "row": "A-VERSION", "test": "AVersionOlderRealCliRejectsProofV2Fixture", "allow_skip": false },
+    { "row": "A-RESTORE", "test": "ARestoreBackupIntoEmptyInstancePreservesHeadAndIdempotency", "allow_skip": false },
+    { "row": "A-REORG", "test": "AReorgRealScooterCoinServiceDeniesNewExportAndKeepsOldProofHistorical", "allow_skip": false },
+    { "row": "A-FABRIC-FORK", "test": "AFabricForkWrongChannelOrUnvalidatedTransactionIsRejectedAndReplayConverges", "allow_skip": false },
+    { "row": "P11-RESTORE", "test": "P11RestoreTwoEmptyInstancesPreserveObjectEventHeadAndReceiptHashes", "allow_skip": false },
+    { "row": "P11-REPLAY", "test": "P11ReplayTwoEmptyEnvironmentsHashIdenticalResultsAndInvalidBranchErrors", "allow_skip": false },
+    { "row": "P11-INTERRUPT", "test": "P11InterruptTransferBeforeAndAfterCommitHasAtMostOneFinalEvent", "allow_skip": false },
+    { "row": "P11-FORK", "test": "P11ForkMemoryExternalPrefixRestoreNeverReusesOldReceipt", "allow_skip": false },
+    { "row": "P11-FORK", "test": "P11ForkPostgreSqlBackupRollbackAndCompetingHistoryDoNotMixBranches", "allow_skip": false },
+    { "row": "P11-FORK", "test": "P11ForkScooterCoinCompetingReorgIsNotExportedOrReplayedAsCurrent", "allow_skip": false },
+    { "row": "P11-FORK-MEMORY-HOOK", "test": "P11ForkMemoryInPlaceHookRestoresHeadAndDetectsCompetingBranch", "allow_skip": false },
+    { "row": "P11-FORK-FABRIC", "test": "P11ForkFabricCompetingHistoryIsDetectedWithoutLoserReceipt", "allow_skip": false },
+    { "row": "P11-VERSION", "test": "P11VersionNextFormatHasNoPartialAcceptance", "allow_skip": false },
+    { "row": "P11-AUDIT", "test": "P11AuditRealOperationsLogsAndEffectiveConfigurationAreLoopbackAndSynthetic", "allow_skip": false },
+    { "row": "LIVE-SCOOTERCOIN-NODE", "test": "LiveScooterCoinNodeIsOutsideTheSyntheticAcceptanceGate", "allow_skip": true }
+  ]
+}

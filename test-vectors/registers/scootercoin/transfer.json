@@ -1,0 +1,38 @@
+{
+  "track": "scootercoin",
+  "network": "scootercoin-simnet",
+  "protocol_version": "vdo-scootercoin-transfer-v1",
+  "object_id": "11111111-1111-1111-1111-111111111111",
+  "event_hash": "7Jd77Gs7VISa9gLMedpzjpxyEjLFYuSEaI1Rc_Kyx6k",
+  "sequence": 1,
+  "role": "authoritative",
+  "status": "final",
+  "observed_at": "2026-12-08T13:00:00.000Z",
+  "details": {
+    "chain_id": "scootercoin-simnet",
+    "genesis_hash": "56dbac6b36828d44a4bf636b6dba70f87dec69b140f768a6152bb64b5ee3c1e5",
+    "raw_transaction": "AQAAAAIAAABu2q93rMr7ZXY3297eOUshYudbwDxbPupn-kRy0Fy-6AAAAABu2q93rMr7ZXY3297eOUshYudbwDxbPupn-kRy0Fy-6AEAAAACAAAAAQAAAAAAAACEAAAAc2lta2V5OnZkbzFfMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTFfN0pkNzdHczdWSVNhOWdMTWVkcHpqcHh5RWpMRll1U0VhSTFSY19LeXg2a19BajVJeGxDNnRkWUF6VEJpTjZnNG0zdGlQTkMtQ0x0VDhqYVRvMkFOOF8wAAAAAD9CDwAAAAAAGwAAAHNpbWtleTp2ZG8tcmVnaXN0ZXItZnVuZGluZwAAAAA",
+    "txid": "e3aa81fe9034c9ce1f2a2ee732a3886e34e49ae4a5843711f9fa2233f839140e",
+    "output_index": 0,
+    "block_header": {
+      "version": 1,
+      "previous_block_hash": "41b9769ee4feacef3c91da1e5eb736ceb7698c9fa541eb127d7c8f7f69cff23d",
+      "merkle_root": "e3aa81fe9034c9ce1f2a2ee732a3886e34e49ae4a5843711f9fa2233f839140e",
+      "time": 101,
+      "height": 2
+    },
+    "block_hash": "0ad8f2b7c81e78425d2c66ed4d94af100226846b144f33c845471f3c4c4d0e53",
+    "block_height": 2,
+    "merkle_branch": [],
+    "merkle_index": 0,
+    "confirmation_depth": 1,
+    "required_confirmation_depth": 1,
+    "observed_tip_hash": "0ad8f2b7c81e78425d2c66ed4d94af100226846b144f33c845471f3c4c4d0e53"
+  },
+  "receipt_hash": "wSx52yb_DlA7E1ozZKyIGDSEaR9l6QScE8Xwfefxk-8",
+  "receipt_signature": {
+    "suite": "ed25519",
+    "key_id": "vdo-key:KjMMpxxpiB5g03-ABu9J53-n3aETNyzju7vlRnOt9EU",
+    "value": "jZzhcd9gs9-B2PUHqvpzFexHIvKOqHQNLXpaZdyVC1U"
+  }
+}

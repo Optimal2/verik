@@ -1,0 +1,39 @@
+bin/
+obj/
+.vs/
+node_modules/
+*.user
+TestResults/
+artifacts/
+.env
+.env.*
+!.env.example
+dist/
+tutorial-work/
+__pycache__/
+.pytest_cache/
+.venv/
+.vscode/
+*.suo
+*.nupkg
+*.snupkg
+
+# Local secrets and generated key material; never commit these.
+*.pem
+*.key
+*.pfx
+wallet.dat
+deploy/local/fabric/generated/
+deploy/local/fabric/channel-artifacts/
+deploy/local/fabric/chaincode-package/
+
+# Editors and operating systems
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Go and Python build output
+*.test
+*.out
+*.pyc

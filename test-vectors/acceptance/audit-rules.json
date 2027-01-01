@@ -1,0 +1,6 @@
+{
+  "format": "vdo-p11-audit-rules-v1",
+  "synthetic_only": true,
+  "forbidden_ports": [8332, 8333, 9332, 9333],
+  "forbidden_pattern": "\\b(?:main[ -]?net|exchange|explorer|staking|customer|kund)\\b"
+}
