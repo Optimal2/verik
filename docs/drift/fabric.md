@@ -7,6 +7,11 @@ Go-modulen är `github.com/Optimal2/verik/chaincode/fabric`; `go.mod` och `go.su
 transitiva moduler. Den medföljande nätdefinitionen använder Fabric 2.5.12. Versionerna är uttryckligen valda
 för denna lokala profil; ett faktiskt godkänt live-resultat ska dokumentera den uppmätta miljön separat.
 
+Modulen kräver Go 1.26 eller senare, eftersom de säkerhetsrättade versionerna av `golang.org/x/net`,
+`golang.org/x/text` och `google.golang.org/grpc` gör det. Peer-noden bygger chaincoden i Fabrics egen
+byggavbild. Det är inte uppmätt att byggavbilden för Fabric 2.5.12 har en så ny Go-version; kontrollera det
+före ett live-prov och välj annars en nyare byggavbild.
+
 Nätet har två endorserande organisationer, `Org1MSP` och `Org2MSP`, samt en syntetisk ordererorganisation.
 Chaincodepolicy och adapterpolicy kräver endorsering från båda endorserande organisationer. Detta är en
 utvecklingspolicy, inte en produktionsrekommendation. Inga externa peer-, orderer-, CA- eller nätverksadresser
@@ -60,7 +65,7 @@ exporttiden och kontrollerar inte nuvarande registertillstånd eller sanningen i
 
 ## Starta det isolerade nätet
 
-Förutsättningar på operatörsmaskinen: Docker med Compose, Bash, Go 1.23 eller senare, Python 3 och .NET 10.
+Förutsättningar på operatörsmaskinen: Docker med Compose, Bash, Go 1.26 eller senare, Python 3 och .NET 10.
 Docker installeras inte av repot. Kör på en Linux-/WSL-värd med Docker-socket. Skripten vägrar skriva över
 befintligt nyckelmaterial.
 

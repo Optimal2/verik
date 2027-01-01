@@ -79,10 +79,10 @@ Modules compiled into the chaincode or its tests:
 | github.com/gobuffalo/envy | v1.10.2 | MIT |
 | github.com/gobuffalo/packd | v1.0.2 | MIT |
 | github.com/gobuffalo/packr | v1.30.1 | MIT |
-| github.com/golang/protobuf | v1.5.3 | BSD-3-Clause |
-| github.com/hyperledger/fabric-chaincode-go | v0.0.0-20230731094759-d626e9ab09b9 | Apache-2.0 |
+| github.com/golang/protobuf | v1.5.4 | BSD-3-Clause |
+| github.com/hyperledger/fabric-chaincode-go | v0.0.0-20240704073638-9fb89180dc17 | Apache-2.0 |
 | github.com/hyperledger/fabric-contract-api-go | v1.2.2 | Apache-2.0 |
-| github.com/hyperledger/fabric-protos-go | v0.3.0 | Apache-2.0 |
+| github.com/hyperledger/fabric-protos-go | v0.3.7 | Apache-2.0 |
 | github.com/joho/godotenv | v1.5.1 | MIT |
 | github.com/josharian/intern | v1.0.0 | MIT |
 | github.com/mailru/easyjson | v0.7.7 | MIT |
@@ -90,12 +90,13 @@ Modules compiled into the chaincode or its tests:
 | github.com/xeipuuv/gojsonpointer | v0.0.0-20190905194746-02993c407bfb | Apache-2.0 |
 | github.com/xeipuuv/gojsonreference | v0.0.0-20180127040603-bd5ef7bd5415 | Apache-2.0 |
 | github.com/xeipuuv/gojsonschema | v1.2.0 | Apache-2.0 |
-| golang.org/x/mod | v0.14.0 | BSD-3-Clause |
-| golang.org/x/net | v0.17.0 | BSD-3-Clause |
-| golang.org/x/text | v0.14.0 | BSD-3-Clause |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20231030173426-d783a09b4405 | Apache-2.0 |
-| google.golang.org/grpc | v1.59.0 | Apache-2.0 |
-| google.golang.org/protobuf | v1.31.0 | BSD-3-Clause |
+| golang.org/x/mod | v0.43.0 | BSD-3-Clause |
+| golang.org/x/net | v0.65.0 | BSD-3-Clause |
+| golang.org/x/sys | v0.51.0 | BSD-3-Clause |
+| golang.org/x/text | v0.45.0 | BSD-3-Clause |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20261214173527-5f09e1c32006 | Apache-2.0 |
+| google.golang.org/grpc | v1.86.0 | Apache-2.0 |
+| google.golang.org/protobuf | v1.36.12 | BSD-3-Clause |
 | gopkg.in/yaml.v3 | v3.0.1 | MIT AND Apache-2.0 |
 
 `go.sum` and `go.work.sum` also record checksums for modules that appear in the wider module graph but

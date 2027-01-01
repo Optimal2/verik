@@ -12,7 +12,7 @@ welcome.
 ## Build and test
 
 Prerequisites: the .NET 10 SDK selected by `global.json` and PowerShell 7. Optional suites also need a local
-PostgreSQL installation (`initdb` and `pg_ctl` on `PATH`, or `VDO_PG_BIN` set to its `bin` directory) and Go 1.23 or
+PostgreSQL installation (`initdb` and `pg_ctl` on `PATH`, or `VDO_PG_BIN` set to its `bin` directory) and Go 1.26 or
 later.
 
 ```powershell
